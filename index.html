@@ -106,19 +106,21 @@
                 </div>
             </div>
         </div>
-        <canvas id="unitCircleCanvas" width="600" height="600"></canvas>
-        <div class="values">
-            <div class="value-box">
-                <h3 class="sin">sin A</h3>
-                <p id="sinValue">0.707</p>
-            </div>
-            <div class="value-box">
-                <h3 class="cos">cos A</h3>
-                <p id="cosValue">0.707</p>
-            </div>
-            <div class="value-box">
-                <h3 class="tan">tan A</h3>
-                <p id="tanValue">1.000</p>
+        <div style="position: relative;">
+            <canvas id="unitCircleCanvas" width="600" height="600"></canvas>
+            <div class="values" style="position: absolute; bottom: 150px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                <div class="value-box">
+                    <h3 class="sin">sin A</h3>
+                    <p id="sinValue">0.707</p>
+                </div>
+                <div class="value-box">
+                    <h3 class="cos">cos A</h3>
+                    <p id="cosValue">0.707</p>
+                </div>
+                <div class="value-box">
+                    <h3 class="tan">tan A</h3>
+                    <p id="tanValue">1.000</p>
+                </div>
             </div>
         </div>
     </div>

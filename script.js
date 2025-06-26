@@ -39,17 +39,34 @@ function drawGrid() {
     ctx.beginPath();
     ctx.strokeStyle = '#000';
     ctx.lineWidth = 1;
+    
+    // x축 그리기 (선)
     ctx.moveTo(centerX - 300, centerY);
     ctx.lineTo(centerX + 300, centerY);
+    
+    // x축 화살표
+    ctx.moveTo(centerX + 300, centerY);
+    ctx.lineTo(centerX + 290, centerY - 5);
+    ctx.moveTo(centerX + 300, centerY);
+    ctx.lineTo(centerX + 290, centerY + 5);
+    
+    // y축 그리기 (선)
     ctx.moveTo(centerX, centerY + 50);
     ctx.lineTo(centerX, centerY - 300);
+    
+    // y축 화살표
+    ctx.moveTo(centerX, centerY - 300);
+    ctx.lineTo(centerX - 5, centerY - 290);
+    ctx.moveTo(centerX, centerY - 300);
+    ctx.lineTo(centerX + 5, centerY - 290);
+    
     ctx.stroke();
 
     // 축 레이블
     ctx.font = '16px Arial';
     ctx.fillStyle = '#000';
-    ctx.fillText('x', centerX + 280, centerY - 10);
-    ctx.fillText('y', centerX - 20, centerY - 280);
+    ctx.fillText('x', centerX + 280, centerY + 20);
+    ctx.fillText('y', centerX + 10, centerY - 280);
 }
 
 // 사분원 그리기 함수
@@ -60,7 +77,7 @@ function drawUnitCircle(angle) {
     // 격자 그리기
     drawGrid();
     
-    // 각도를 라디안으로 변환
+    // 각도를 라디안으로 변환 (반시계 방향이 양수)
     const radians = angle * Math.PI / 180;
     
     // 1사분면의 사분원만 그리기
@@ -84,7 +101,7 @@ function drawUnitCircle(angle) {
     ctx.beginPath();
     ctx.fillStyle = 'rgba(255, 255, 0, 0.2)';
     ctx.moveTo(centerX, centerY);
-    ctx.arc(centerX, centerY, 50, -Math.PI/2, -radians, true);
+    ctx.arc(centerX, centerY, 50, 0, -radians, true);  // x축(0)에서 시작해서 반시계 방향으로
     ctx.lineTo(centerX, centerY);
     ctx.fill();
     
@@ -92,7 +109,7 @@ function drawUnitCircle(angle) {
     ctx.beginPath();
     ctx.strokeStyle = '#666';
     ctx.lineWidth = 2;
-    ctx.arc(centerX, centerY, 50, -Math.PI/2, -radians, true);
+    ctx.arc(centerX, centerY, 50, 0, -radians, true);  // x축(0)에서 시작해서 반시계 방향으로
     ctx.stroke();
     
     if (showSinCheckbox.checked) {
@@ -167,24 +184,34 @@ function drawUnitCircle(angle) {
     
     // 각도 표시
     ctx.fillStyle = '#000';
-    ctx.fillText(`${angle}°`, centerX + 30, centerY - 30);
+    const angleLabelRadius = 35;
+    const labelAngle = -radians/2;  // 호의 중간 각도
+    const angleLabelX = centerX + angleLabelRadius * Math.cos(labelAngle);
+    const angleLabelY = centerY + angleLabelRadius * Math.sin(labelAngle);
+    ctx.fillText(`${angle}°`, angleLabelX - 10, angleLabelY);
     
     // 길이 레이블 표시
     if (showSinCheckbox.checked) {
         ctx.fillStyle = '#2196F3';
-        ctx.fillText(`sin ${angle}° = ${sin.toFixed(4)}`, pointX + 10, centerY - (centerY - pointY)/2);
+        // y축과 만나는 지점 근처에 표시
+        ctx.fillText('1', centerX - 20, centerY - scale + 20);
+        ctx.fillText(`sin ${angle}° = ${sin.toFixed(4)}`, pointX + 10, centerY - (centerY - pointY)/1.3);
     }
     if (showCosCheckbox.checked) {
         ctx.fillStyle = '#F44336';
-        ctx.fillText(`cos ${angle}° = ${cos.toFixed(4)}`, centerX + (pointX - centerX)/2, centerY + 25);
+        // x축과 만나는 지점 근처에 표시
+        ctx.fillText('1', centerX + scale - 10, centerY + 20);
+        ctx.fillText(`cos ${angle}° = ${cos.toFixed(4)}`, centerX + (pointX - centerX)/2, centerY - 50);
     }
     if (showTanCheckbox.checked && angle !== 90) {
         ctx.fillStyle = '#4CAF50';
         const tanY = scale * tan;
         if (tanY <= 300) {
-            ctx.fillText(`tan ${angle}° = ${tan.toFixed(4)}`, centerX + scale + 10, centerY - tanY/2);
+            ctx.fillText(`tan ${angle}° = ${tan.toFixed(4)}`, centerX + scale + 10, centerY - tanY/1.3);
         }
     }
+
+    // 반지름 1 표시 제거 (이제 x축과 y축 교점에 각각 표시)
 }
 
 // 이벤트 리스너
