@@ -2,6 +2,7 @@
 name: 사분원을 이용한 삼각비
 summary: 각의 크기를 바꾸며 사분원 위에서 sin·cos·tan 값이 어떻게 변하는지 보여 주는 수학 학습 웹 앱
 status: done
+type: web
 stack: [HTML, CSS, JavaScript, Canvas]
 tool:
 portfolio: public
@@ -10,6 +11,7 @@ demo: https://gomtr72.github.io/trigonometric-ratio/
 
 <!--
 status    : idea | in-progress | paused | done
+type      : web (웹앱) | desktop (PC 프로그램) | both (둘 다) | mobile (휴대폰 앱)
 tool      : Claude Code | Antigravity | 둘 다
 portfolio : public | summary | hidden
 2026-12-07 저장소의 코드와 커밋 기록을 바탕으로 정리한 기록이다.
